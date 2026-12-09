@@ -2,6 +2,15 @@
 
 An AI-powered news digest for South African news. The project includes a TypeScript API that ingests articles, stores searchable text and embeddings in MongoDB Atlas, and answers natural-language questions with source articles. A React frontend provides a browser interface for checking service health, triggering ingestion, and querying news.
 
+## Portfolio overview
+
+**Application type:** React news interface, TypeScript ingestion and retrieval API, MongoDB Atlas hybrid search, optional model-based digest generation.
+
+**[Architecture diagram and screenshot checklist](docs/PORTFOLIO_DEMO.md)** · **[Automated build and test checks](https://github.com/Nhlaf/sa-news-digest-rag/actions)**
+
+**Screenshot status:** Real screenshots of the running news interface and grounded digest are still to be captured. External publisher access and provider availability can affect the live demonstration.
+
+
 ## Features
 
 - Ingest articles from configurable news publisher pages.
