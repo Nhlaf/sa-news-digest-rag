@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import ErrorMessage from '../components/ErrorMessage';
 import Header from '../components/Header';
-import IngestionPanel from '../components/IngestionPanel';
 import LoadingState from '../components/LoadingState';
 import NewsDigest from '../components/NewsDigest';
 import QueryForm from '../components/QueryForm';
@@ -158,7 +157,7 @@ function NewsDigestPage() {
                   <li>Sources processed: {ingestionResult.sourcesProcessed}</li>
                   <li>Articles fetched: {ingestionResult.articlesFetched}</li>
                   <li>Articles stored: {ingestionResult.articlesStored}</li>
-                  {ingestionResult.errors > 0 && <li>Errors: {ingestionResult.errors}</li>}
+                  {ingestionResult.errors.length > 0 && <li>Errors: {ingestionResult.errors.length}</li>}
                 </ul>
               </div>
             ) : null}
