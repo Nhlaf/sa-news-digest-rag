@@ -1,0 +1,24 @@
+name: Portfolio build and tests
+on:
+  push:
+  pull_request:
+jobs:
+  typescript-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm ci
+        working-directory: news-digest-frontend
+      - run: npm run build
+        working-directory: news-digest-frontend
+      - run: npm test
+        working-directory: news-digest-frontend
+      - run: npm run lint
+        working-directory: news-digest-frontend
