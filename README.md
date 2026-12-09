@@ -2,6 +2,19 @@
 
 An AI-powered news digest for South African news. The project includes a TypeScript API that ingests articles, stores searchable text and embeddings in MongoDB Atlas, and answers natural-language questions with source articles. A React frontend provides a browser interface for checking service health, triggering ingestion, and querying news.
 
+
+## At a glance: the problem and the solution
+
+**Problem:** Finding relevant South African news across publishers and turning articles into a concise, source-backed overview can take substantial manual effort.
+
+**What I built:** A TypeScript/React news-digest application designed to ingest publisher articles, store text in MongoDB Atlas, retrieve matching information through keyword/vector search and prepare grounded digests.
+
+**Evidence of work:** Backend and frontend builds passed, **19 automated tests** passed (5 backend, 14 frontend), and the Vite-to-Express health proxy returned HTTP 200. A real React UI screenshot is included. **Live MongoDB ingestion, retrieval and generated digests have not yet been verified end to end.**
+
+**Why it matters:** Shows how ingestion, search, APIs and a user interface can support a more efficient news-research workflow.
+
+[View screenshot](#application-screenshot) · [Architecture and demo guide](docs/PORTFOLIO_DEMO.md)
+
 ## Application screenshot
 
 **News Digest RAG Agent — React frontend**
