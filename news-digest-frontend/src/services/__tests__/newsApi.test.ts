@@ -3,7 +3,7 @@ import { newsApi, NewsApiError } from '../newsApi';
 
 describe('newsApi', () => {
   beforeEach(() => {
-    global.fetch = vi.fn();
+    globalThis.fetch = vi.fn();
   });
 
   afterEach(() => {
@@ -13,7 +13,7 @@ describe('newsApi', () => {
   describe('checkHealth', () => {
     it('returns health status', async () => {
       const mockResponse = { status: 'ok', service: 'news-digest-rag-agent' };
-      (global.fetch as any).mockResolvedValueOnce({
+      (globalThis.fetch as any).mockResolvedValueOnce({
         ok: true,
         json: async () => mockResponse,
       });
@@ -29,7 +29,7 @@ describe('newsApi', () => {
         answer: 'Test digest',
         articles: [],
       };
-      (global.fetch as any).mockResolvedValueOnce({
+      (globalThis.fetch as any).mockResolvedValueOnce({
         ok: true,
         json: async () => mockResponse,
       });
@@ -42,7 +42,7 @@ describe('newsApi', () => {
     });
 
     it('throws NewsApiError on failure', async () => {
-      (global.fetch as any).mockResolvedValueOnce({
+      (globalThis.fetch as any).mockResolvedValueOnce({
         ok: false,
         status: 400,
         text: async () => JSON.stringify({ error: 'Invalid query' }),
@@ -62,7 +62,7 @@ describe('newsApi', () => {
         articlesStored: 10,
         errors: [],
       };
-      (global.fetch as any).mockResolvedValueOnce({
+      (globalThis.fetch as any).mockResolvedValueOnce({
         ok: true,
         json: async () => mockStats,
       });
