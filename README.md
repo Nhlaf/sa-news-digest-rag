@@ -10,15 +10,17 @@ The screenshot below was captured from the running Codespaces frontend. It demon
 
 ![News Digest RAG Agent React interface](docs/screenshots/news-digest-dashboard.png)
 
-The screenshot is a genuine UI capture, not an example of a completed news digest. The image is ready to be committed at `docs/screenshots/news-digest-dashboard.png`.
+The screenshot is a genuine UI capture committed in this repository, not evidence of a completed news digest. The backend status shown is from the time of capture; a later local check confirmed the Vite-to-Express `/health` proxy returns HTTP 200.
 
 ## Portfolio overview
 
 **Application type:** React news interface, TypeScript ingestion and retrieval API, MongoDB Atlas hybrid search, optional model-based digest generation.
 
-**[Architecture diagram and screenshot checklist](docs/PORTFOLIO_DEMO.md)** · **[Automated build and test checks](https://github.com/Nhlaf/sa-news-digest-rag/actions)**
+**[Architecture diagram and demo guide](docs/PORTFOLIO_DEMO.md)** · **[Automated build and test checks](https://github.com/Nhlaf/sa-news-digest-rag/actions)**
 
-**Screenshot status:** A genuine React frontend screenshot is included above. A screenshot of a grounded news digest is not available because end-to-end ingestion and generation have not been verified.
+**Verified locally:** Backend TypeScript build; 5 backend tests; frontend production build; 14 frontend tests; successful HTTP 200 for the frontend proxy's `/health` route. GitHub Actions CI is passing.
+
+**Still unverified:** Live MongoDB Atlas connectivity, publisher ingestion, retrieval quality, and LLM-generated digests. These require service credentials and usable news sources. No live digest results are claimed.
 
 
 ## Features
@@ -65,7 +67,9 @@ User question -> Atlas Search + Atlas Vector Search
 From the project root:
 
 ```bash
-npm install
+npm ci --legacy-peer-deps
+npm run build
+npm test
 ```
 
 Copy `.env.example` to `.env` and set your own credentials and news source URLs. Do not commit `.env` or paste API keys into source files.
@@ -96,11 +100,13 @@ In another terminal:
 
 ```bash
 cd news-digest-frontend
-npm install
-npm run dev
+npm ci
+npm run build
+npm test
+npm run dev -- --host 0.0.0.0
 ```
 
-The Vite development server prints the local frontend URL. The frontend calls `http://localhost:3000` by default. To use a different API URL, set `VITE_API_BASE_URL` in the frontend environment.
+Open the Vite development URL (typically port `5173`; in Codespaces open forwarded port 5173). **By default the frontend uses same-origin requests via Vite's proxy to Express on port 3000**. No frontend `.env` file is needed for local development or Codespaces. Only set `VITE_API_BASE_URL` when using a separately hosted API; the browser must be able to reach that URL.
 
 ## Environment variables
 
